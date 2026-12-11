@@ -221,15 +221,15 @@ fun BenchmarkScreen(graph: AppGraph) {
             }
             if (exporting) LinearProgressIndicator(Modifier.fillMaxWidth())
             BenchmarkContent(
-                snapshot = snapshot,
-                runState = runState,
-                // what the loaded engine runs on, which a Tensor NPU that took no model leaves to the GPU
-                processor = Processor.hardwareOf(snapshot.engine.accelerator) ?: processor.title,
-                chip = chip,
-                refusal = refusal,
-                starting = starting,
-                actions = actions,
-                modifier = Modifier.weight(1f),
+            snapshot = snapshot,
+            runState = runState,
+            // what the loaded engine runs on, which a Tensor NPU that took no model leaves to the GPU
+            processor = Processor.hardwareOf(snapshot.engine.accelerator) ?: processor.title,
+            chip = chip,
+            refusal = refusal,
+            starting = starting,
+            actions = actions,
+            modifier = Modifier.weight(1f),
             )
         }
     }
