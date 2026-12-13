@@ -19,7 +19,7 @@ jobs:
     needs: android-swift
     runs-on: ubuntu-24.04
     env:
-      HAVE_SIGNING: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAVE_SIGNING: ${{ secrets.JETLINK_ANDROID_KEYSTORE_B64 != '' }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -40,16 +40,16 @@ jobs:
       - name: Configure signing
         if: env.HAVE_SIGNING == 'true'
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          JETLINK_ANDROID_KEYSTORE_B64: ${{ secrets.JETLINK_ANDROID_KEYSTORE_B64 }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          echo "$JETLINK_ANDROID_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
           echo "JETLINK_ANDROID_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
 
       - name: Build release APK
         working-directory: android
         env:
-          JETLINK_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          JETLINK_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          JETLINK_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.JETLINK_ANDROID_KEYSTORE_PASSWORD }}
+          JETLINK_ANDROID_KEY_ALIAS: ${{ secrets.JETLINK_ANDROID_KEY_ALIAS }}
         run: ./gradlew --no-daemon :app:assembleRelease -Pjetlink.prebuiltSwift="$GITHUB_WORKSPACE/swift-out"
 
       - name: Verify and stage APK
