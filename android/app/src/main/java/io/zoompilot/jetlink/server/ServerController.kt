@@ -90,10 +90,13 @@ class ServerController(private val context: Context, private val scope: Coroutin
         put("keep_alive", settings.keepNpuAwake)
         put("keep_cpu_warm", settings.keepCpuAwake)
         put("port", settings.port)
-        // Bench tools reach the server over Wi-Fi or `adb forward`; the comma
-        // comes over USB.
-        put("listen", settings.developer)
-        put("usb", true)
+        // XNOR Pixel compatibility: keep the proven pre-0.10.4 topology.
+        // The Pixel stays the USB-tether/NCM device; the comma discovers the
+        // Pixel on usb0 and dials this TCP listener on port 5599. Inference
+        // frames then use the negotiated UDP frame channel. Do not require
+        // Developer mode and do not make this build depend on direct vendor USB.
+        put("listen", true)
+        put("usb", false)
         put("preload", true)
         put("chip", Chip.model)
         // a model compiled for the NPU is good for this system build alone
